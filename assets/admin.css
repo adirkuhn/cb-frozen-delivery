@@ -1,0 +1,67 @@
+/* CB Frozen Delivery — admin */
+.cbfd-wrap { max-width: 1100px; }
+.cbfd-heading { margin-bottom: 8px; }
+.cbfd-card { margin: 18px 0; padding: 18px 20px; border: 1px solid #dcdcde; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.cbfd-card h2 { margin: 0 0 14px; font-size: 15px; }
+.cbfd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 18px; align-items: start; }
+.cbfd-wide { grid-column: 1 / -1; }
+.cbfd-field { display: flex; flex-direction: column; gap: 5px; }
+.cbfd-field > span { font-weight: 600; }
+.cbfd-field small, .cbfd-hint { color: #646970; margin: 0; }
+.cbfd-field textarea { width: 100%; }
+.cbfd-field input[type=text] { width: 100%; max-width: 520px; }
+.cbfd-input { display: flex; align-items: center; gap: 6px; }
+.cbfd-input input { width: 120px; }
+.cbfd-input em { color: #646970; font-style: normal; }
+.cbfd-error { color: #b32d2e; grid-column: 1 / -1; margin: 0; }
+
+.cbfd-segment { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cbfd-mode { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 2px solid #dcdcde; border-radius: 10px; cursor: pointer; }
+.cbfd-mode input { margin: 0 0 4px; }
+.cbfd-mode small { color: #646970; }
+.cbfd-mode:has(input:checked) { border-color: #2271b1; background: #f0f6fc; }
+.cbfd-mode-live:has(input:checked) { border-color: #00a32a; background: #edfaef; }
+.cbfd-mode-admins:has(input:checked) { border-color: #dba617; background: #fcf9e8; }
+
+.cbfd-weekdays { display: flex; flex-wrap: wrap; gap: 6px; }
+.cbfd-weekdays label { position: relative; }
+.cbfd-weekdays input { position: absolute; opacity: 0; }
+.cbfd-weekdays span { display: inline-block; min-width: 46px; padding: 7px 10px; border: 1.5px solid #c3c4c7; border-radius: 999px; text-align: center; text-transform: capitalize; cursor: pointer; }
+.cbfd-weekdays input:checked + span { border-color: #2271b1; background: #2271b1; color: #fff; }
+.cbfd-weekdays input:focus-visible + span { outline: 2px solid #2271b1; outline-offset: 2px; }
+
+.cbfd-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; max-height: 220px; overflow: auto; padding: 8px 10px; border: 1px solid #dcdcde; border-radius: 6px; }
+.cbfd-cats small { color: #8c8f94; }
+
+.cbfd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-height: 8px; }
+.cbfd-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 999px; background: #fcf0f1; border: 1px solid #f0b8bd; }
+.cbfd-chip.is-past { opacity: .5; }
+.cbfd-chip button { border: 0; background: transparent; cursor: pointer; font-size: 16px; line-height: 1; color: #b32d2e; }
+.cbfd-add { display: flex; gap: 8px; }
+.cbfd-submit { position: sticky; bottom: 0; padding: 12px 0; background: linear-gradient(transparent, #f0f0f1 40%); }
+
+.cbfd-days-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+.cbfd-daylink { display: flex; flex-direction: column; padding: 8px 12px; border: 1.5px solid #dcdcde; border-radius: 10px; background: #fff; text-decoration: none; color: #1d2327; }
+.cbfd-daylink span { color: #646970; font-size: 12px; }
+.cbfd-daylink.is-current { border-color: #2271b1; background: #f0f6fc; }
+.cbfd-datepick { display: flex; gap: 6px; margin-left: auto; }
+.cbfd-list-head { display: flex; justify-content: space-between; align-items: center; }
+.cbfd-list-head h2 { text-transform: capitalize; }
+.cbfd-list-head .dashicons { vertical-align: text-bottom; }
+.cbfd-count { margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: #f0f6fc; color: #2271b1; font-size: 13px; }
+.cbfd-table td { vertical-align: top; }
+.cbfd-items { font-size: 12px; }
+.cbfd-inactive { opacity: .45; text-decoration: line-through; }
+.cbfd-empty-list { padding: 30px; text-align: center; color: #646970; background: #fff; border-radius: 10px; }
+
+@media print {
+	#adminmenumain, #wpadminbar, .nav-tab-wrapper, .cbfd-days-nav, .cbfd-list-head .button, #wpfooter, .notice { display: none !important; }
+	#wpcontent { margin: 0 !important; padding: 0 !important; }
+	.cbfd-inactive { display: none; }
+	.cbfd-table a { color: #000; text-decoration: none; }
+}
+
+.cbfd-range-list { display: flex; flex-direction: column; gap: 8px; }
+.cbfd-range { display: flex; align-items: center; gap: 8px; }
+.cbfd-range input[type=time] { width: 120px; }
+.cbfd-range-remove { color: #b32d2e; font-size: 20px; line-height: 1; text-decoration: none; }
