@@ -1,0 +1,16 @@
+/* Frozen delivery postcode check dialog. */
+.cbfd-check { box-sizing: border-box; width: min(440px, calc(100vw - 32px)); margin: auto; padding: 28px 24px 24px; border: 0; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); color: #202435; }
+.cbfd-check::backdrop { background: rgba(10, 30, 20, .55); }
+.cbfd-check__close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; color: #71778e; cursor: pointer; }
+.cbfd-check__title { margin: 0 36px 8px 0; font-size: 22px; line-height: 1.2; }
+.cbfd-check__intro { margin: 0 0 16px; font-size: 15px; }
+.cbfd-check__form label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.cbfd-check__row { display: flex; gap: 8px; }
+.cbfd-check__row input { box-sizing: border-box; flex: 1; min-width: 0; height: 46px; padding: 0 12px; font-size: 16px; text-transform: uppercase; border: 1px solid #d9d9e9; border-radius: 8px; }
+.cbfd-check__submit { height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: #0d5c2b; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.cbfd-check__submit:disabled { opacity: .6; cursor: wait; }
+.cbfd-check__result:not(:empty) { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 15px; line-height: 1.45; }
+.cbfd-check__result.is-yes { background: #e7f5ec; color: #0d5c2b; }
+.cbfd-check__result.is-no { background: #fff6e0; color: #6b4b00; }
+.cbfd-check__result.is-invalid, .cbfd-check__result.is-error { background: #fdecec; color: #9b1c1c; }
+.cbfd-check__link { display: inline-block; margin-top: 6px; font-weight: 700; color: inherit; text-decoration: underline; }

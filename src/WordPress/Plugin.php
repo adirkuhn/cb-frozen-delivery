@@ -11,6 +11,8 @@ use CbFrozenDelivery\WooCommerce\Checkout;
 use CbFrozenDelivery\WooCommerce\FrozenDelivery;
 use CbFrozenDelivery\WooCommerce\OrderBookingSync;
 use CbFrozenDelivery\WooCommerce\OrderDetails;
+use CbFrozenDelivery\WooCommerce\PostcodeCheckEndpoint;
+use CbFrozenDelivery\WooCommerce\PostcodeCheckPopup;
 use CbFrozenDelivery\WooCommerce\ProductNotice;
 use CbFrozenDelivery\WooCommerce\PurchaseGuard;
 use CbFrozenDelivery\WooCommerce\ShippingRates;
@@ -51,5 +53,7 @@ final class Plugin
         (new ShippingRates($frozen))->register();
         $notice->register();
         (new Checkout($frozen, $notice))->register();
+        (new PostcodeCheckEndpoint($frozen))->register();
+        (new PostcodeCheckPopup($frozen))->register();
     }
 }

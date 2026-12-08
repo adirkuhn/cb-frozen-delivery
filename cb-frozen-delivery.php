@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CB Frozen Delivery
  * Description: Local delivery of frozen products to selected postcodes, with bookable days and time slots, capacity per day and blocked dates. Settings: WooCommerce → Entrega congelados.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 8.1
  * WC requires at least: 8.0
  * Text Domain: cb-frozen-delivery

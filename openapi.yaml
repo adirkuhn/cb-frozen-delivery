@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: cb-frozen-delivery REST API
+  version: 0.2.0
+  description: |
+    Public endpoints of the cb-frozen-delivery WordPress plugin.
+    Served under the WordPress REST prefix (/wp-json).
+servers:
+  - url: https://cantinhobrasileiro.nl/wp-json
+paths:
+  /cb-frozen-delivery/v1/postcode-check:
+    post:
+      operationId: checkPostcode
+      summary: Check whether frozen products are delivered to a postcode
+      description: |
+        Validates a Dutch postcode, tells whether it is inside the frozen delivery
+        area, and saves it as the caller's shipping postcode (and billing postcode
+        when that is empty) in the WooCommerce session, country NL. A logged-in
+        customer's saved address is not changed. Sets the WooCommerce session cookie.
+        Logged-in callers must send X-WP-Nonce (wp_rest); guests need no nonce.
+        Implemented by CbFrozenDelivery\WooCommerce\PostcodeCheckEndpoint.
+      parameters:
+        - in: header
+          name: X-WP-Nonce
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PostcodeCheckRequest' }
+      responses:
+        '200':
+          description: The postcode is valid; it was saved for delivery.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: no-store }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PostcodeCheckResult' }
+        '400':
+          description: Not a full Dutch postcode (code invalid_postcode), or a missing/too long parameter (code rest_missing_callback_param / rest_invalid_param).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404':
+          description: Frozen delivery is off for this visitor (code frozen_delivery_off).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+components:
+  schemas:
+    PostcodeCheckRequest:
+      type: object
+      additionalProperties: false
+      required: [postcode]
+      properties:
+        postcode:
+          type: string
+          maxLength: 16
+          description: Dutch postcode, any case and spacing (1011ab, 1011 AB).
+          examples: ['1011 AB']
+    PostcodeCheckResult:
+      type: object
+      additionalProperties: false
+      required: [postcode, in_area, area_name]
+      properties:
+        postcode:
+          type: string
+          pattern: '^[1-9][0-9]{3} [A-Z]{2}$'
+          description: Normalised postcode, as saved.
+          examples: ['1011 AB']
+        in_area:
+          type: boolean
+          description: Whether frozen products are delivered to this postcode.
+        area_name:
+          type: string
+          description: Name of the delivery area from the plugin settings.
+          examples: ['Amsterdam e região']
+    Error:
+      type: object
+      required: [code, message, data]
+      properties:
+        code: { type: string, enum: [invalid_postcode, frozen_delivery_off, rest_missing_callback_param, rest_invalid_param] }
+        message: { type: string }
+        data:
+          type: object
+          properties:
+            status: { type: integer }
