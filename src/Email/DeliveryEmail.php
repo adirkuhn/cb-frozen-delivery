@@ -3,7 +3,6 @@
 namespace CbFrozenDelivery\Email;
 
 use CbFrozenDelivery\Domain\Settings;
-use CbFrozenDelivery\WooCommerce\Checkout;
 use CbFrozenDelivery\WooCommerce\OrderDetails;
 use WC_Email;
 use WC_Order;
@@ -141,10 +140,5 @@ abstract class DeliveryEmail extends WC_Email
     private function defaultContact(): string
     {
         return __('Precisa alterar ou cancelar a entrega? Responda este e-mail ou escreva para {store_email}.', 'cb-frozen-delivery');
-    }
-
-    public static function hasDelivery(WC_Order $order): bool
-    {
-        return (string) $order->get_meta(Checkout::META_DATE) !== '';
     }
 }

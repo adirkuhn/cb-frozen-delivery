@@ -20,6 +20,15 @@ final class Checkout
     public const META_PRESENCE = '_cb_frozen_delivery_presence_confirmed';
     private const SESSION = 'cb_frozen_delivery_choice';
 
+    /**
+     * Whether the order booked a frozen delivery. Kept here, not in the email
+     * classes, so order hooks can ask before WooCommerce loads WC_Email.
+     */
+    public static function hasDelivery(WC_Order $order): bool
+    {
+        return (string) $order->get_meta(self::META_DATE) !== '';
+    }
+
     /** @var array{date:string,slot:string}|null booking waiting for the saved order id */
     private ?array $pending = null;
     private bool $locked = false;

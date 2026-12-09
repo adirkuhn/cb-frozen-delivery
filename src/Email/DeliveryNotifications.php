@@ -45,7 +45,7 @@ final class DeliveryNotifications
     public function onProcessing(int $orderId, $order = null): void
     {
         $order = $order instanceof WC_Order ? $order : wc_get_order($orderId);
-        if (!$order || !DeliveryEmail::hasDelivery($order)) {
+        if (!$order || !Checkout::hasDelivery($order)) {
             return;
         }
         if ($order->get_meta(self::META_SCHEDULED_SENT) === '') {
@@ -69,7 +69,7 @@ final class DeliveryNotifications
 
     public function orderActions(array $actions, $order = null): array
     {
-        if ($order instanceof WC_Order && DeliveryEmail::hasDelivery($order)) {
+        if ($order instanceof WC_Order && Checkout::hasDelivery($order)) {
             $actions[self::RESEND_ACTION] = __('Reenviar e-mail da entrega de congelados', 'cb-frozen-delivery');
         }
         return $actions;
