@@ -28,6 +28,9 @@ final class Plugin
         $settings = SettingsStore::load();
         $bookings = new BookingRepository($wpdb);
 
+        // Other plugins ask if we deliver to an address: (?bool $served, string $country, string $postcode).
+        add_filter('cb_frozen_delivery_serves', static fn($served, $country = '', $postcode = '') => $settings->serves((string) $country, (string) $postcode), 10, 3);
+
         // Orders keep their booking and details even after the feature is switched off.
         (new OrderBookingSync($bookings))->register();
         (new OrderDetails($settings))->register();

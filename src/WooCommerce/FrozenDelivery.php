@@ -87,7 +87,7 @@ final class FrozenDelivery
 
     public function inArea(string $country, string $postcode): bool
     {
-        return strtoupper($country) === 'NL' && $this->settings->area()->contains($postcode);
+        return $this->settings->serves($country, $postcode);
     }
 
     public function customerInArea(): bool

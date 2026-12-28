@@ -208,6 +208,11 @@ final class Settings
         return $this->freeFrom > 0 && $subtotal >= $this->freeFrom ? 0.0 : $this->price;
     }
 
+    public function serves(string $country, string $postcode): bool
+    {
+        return strtoupper($country) === 'NL' && $this->area()->contains($postcode);
+    }
+
     public function area(): PostcodeArea
     {
         return PostcodeArea::parse($this->postcodes);
