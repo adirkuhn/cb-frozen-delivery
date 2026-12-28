@@ -191,7 +191,7 @@ final class Checkout
             return;
         }
 
-        $error = $this->frozen->settings->schedule()->validate(
+        $error = $this->frozen->schedule()->validate(
             $this->posted('cb_frozen_date'),
             $this->posted('cb_frozen_slot'),
             $this->frozen->now(),
@@ -231,7 +231,7 @@ final class Checkout
 
         $date = $this->posted('cb_frozen_date');
         $slot = $this->posted('cb_frozen_slot');
-        $error = $this->frozen->settings->schedule()->validate($date, $slot, $this->frozen->now(), $this->frozen->counts($order->get_id()));
+        $error = $this->frozen->schedule()->validate($date, $slot, $this->frozen->now(), $this->frozen->counts($order->get_id()));
         if ($error !== null) {
             $this->release();
             throw new Exception(esc_html($this->message($error)));

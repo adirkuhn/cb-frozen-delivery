@@ -4,9 +4,11 @@ namespace CbFrozenDelivery\WooCommerce;
 
 use CbFrozenDelivery\Domain\BookingCounts;
 use CbFrozenDelivery\Domain\DeliveryDay;
+use CbFrozenDelivery\Domain\Schedule;
 use CbFrozenDelivery\Domain\Settings;
 use CbFrozenDelivery\Domain\ShippingPolicy;
 use CbFrozenDelivery\Infrastructure\BookingRepository;
+use CbFrozenDelivery\WordPress\SharedCalendar;
 use DateTimeImmutable;
 
 /**
@@ -28,6 +30,12 @@ final class FrozenDelivery
         public readonly Settings $settings,
         public readonly BookingRepository $bookings,
     ) {
+    }
+
+    /** What can be booked, without the days the shop is closed. */
+    public function schedule(): Schedule
+    {
+        return $this->settings->schedule(SharedCalendar::upcoming($this->settings->weeksAhead));
     }
 
     public function isActive(): bool
@@ -137,7 +145,7 @@ final class FrozenDelivery
     /** @return DeliveryDay[] */
     public function days(int $exceptOrderId = 0): array
     {
-        return $this->settings->schedule()->days($this->now(), $this->counts($exceptOrderId));
+        return $this->schedule()->days($this->now(), $this->counts($exceptOrderId));
     }
 
     public function counts(int $exceptOrderId = 0): BookingCounts

@@ -148,6 +148,7 @@ final class SettingsPage
                 esc_attr(wp_date('Y-m-d')),
                 esc_html__('Adicionar data', 'cb-frozen-delivery')
             );
+            $this->sharedClosedDays();
             echo '</div>';
         });
 
@@ -171,7 +172,7 @@ final class SettingsPage
 
     private function preview(): void
     {
-        $days = $this->settings->schedule()->days(new DateTimeImmutable('now', wp_timezone()), BookingCounts::none());
+        $days = $this->settings->schedule(SharedCalendar::upcoming($this->settings->weeksAhead))->days(new DateTimeImmutable('now', wp_timezone()), BookingCounts::none());
         $this->card(__('Próximas datas que o cliente verá', 'cb-frozen-delivery'), function () use ($days): void {
             if ($days === []) {
                 echo '<p class="cbfd-wide">' . esc_html__('Nenhuma data disponível com estas configurações.', 'cb-frozen-delivery') . '</p>';
@@ -257,5 +258,20 @@ final class SettingsPage
     private function textarea(string $name, string $label, string $value): void
     {
         printf('<label class="cbfd-field cbfd-wide"><span>%s</span><textarea name="cbfd[%s]" rows="3">%s</textarea></label>', esc_html($label), esc_attr($name), esc_textarea($value));
+    }
+
+    private function sharedClosedDays(): void
+    {
+        if (!SharedCalendar::isInstalled()) {
+            return;
+        }
+        $days = array_map(static fn(string $day) => wp_date('d/m/Y', strtotime($day . ' 12:00:00')), SharedCalendar::upcoming(52));
+        printf(
+            '<p class="cbfd-hint">%s %s <a href="%s">%s</a></p>',
+            esc_html__('A loja fecha também em (calendário da loja):', 'cb-frozen-delivery'),
+            esc_html($days === [] ? '–' : implode(', ', $days)),
+            esc_url(admin_url('admin.php?page=cb-order-care')),
+            esc_html__('Editar calendário', 'cb-frozen-delivery')
+        );
     }
 }

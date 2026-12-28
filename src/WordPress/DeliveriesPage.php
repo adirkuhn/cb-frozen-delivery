@@ -54,6 +54,11 @@ final class DeliveriesPage
             esc_html__('Imprimir', 'cb-frozen-delivery')
         );
 
+        $day = new \DateTimeImmutable($date, wp_timezone());
+        if ($active !== [] && SharedCalendar::closedDays($day, $day) !== []) {
+            echo '<div class="notice notice-warning inline"><p>' . esc_html__('A loja está fechada neste dia, mas há entregas marcadas.', 'cb-frozen-delivery') . '</p></div>';
+        }
+
         if ($rows === []) {
             echo '<p class="cbfd-empty-list">' . esc_html__('Nenhuma entrega neste dia.', 'cb-frozen-delivery') . '</p>';
             return;

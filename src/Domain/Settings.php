@@ -213,7 +213,8 @@ final class Settings
         return PostcodeArea::parse($this->postcodes);
     }
 
-    public function schedule(): Schedule
+    /** @param string[] $closedDays Y-m-d, days the whole shop is closed, on top of the plugin's own blocked dates */
+    public function schedule(array $closedDays = []): Schedule
     {
         return new Schedule(
             weekdays: $this->weekdays,
@@ -222,7 +223,7 @@ final class Settings
             slotMinutes: $this->slotMinutes,
             dayCapacity: $this->dayCapacity,
             slotCapacity: $this->slotCapacity,
-            blockedDates: $this->blockedDates,
+            blockedDates: array_merge($this->blockedDates, $closedDays),
             cutoffDays: $this->cutoffDays,
             cutoffTime: $this->cutoffTime,
             weeksAhead: $this->weeksAhead,
